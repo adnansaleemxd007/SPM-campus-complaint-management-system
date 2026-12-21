@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>All complaints</h1>
+<form method="get" class="filters">
+  <label>Status
+    <select name="status">
+      <option value="">All</option>
+      {% for s in statuses %}<option {% if s == status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Category
+    <select name="category">
+      <option value="">All</option>
+      {% for c in categories %}<option {% if c == category %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+  </label>
+  <noscript><button>Filter</button></noscript>
+  <a href="{{ url_for('admin.all_complaints') }}">Clear</a>
+</form>
+{% if complaints %}
+<div class="panel"><table>
+  <tr><th>#</th><th>Title</th><th>Student</th><th>Category</th><th>Location</th><th>Status</th><th>Submitted</th></tr>
+  {% for c in complaints %}
+  <tr>
+    <td>{{ c['id'] }}</td>
+    <td><a href="{{ url_for('admin.view_complaint', complaint_id=c['id']) }}">{{ c['title'] }}</a></td>
+    <td>{{ c['full_name'] }}</td><td>{{ c['category'] }}</td><td>{{ c['location'] }}</td>
+    <td><span class="pill {{ c['status']|lower|replace(' ', '-') }}">{{ c['status'] }}</span></td><td>{{ c['created_at'] }}</td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% else %}
+<p>No complaints match.</p>
+{% endif %}
+{% endblock %}

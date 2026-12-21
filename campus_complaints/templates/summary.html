@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Complaint summary</h1>
+<div class="stats">
+  <div class="stat"><b>{{ total }}</b>Total complaints</div>
+  {% for s in statuses %}
+  <div class="stat"><b>{{ by_status[s] }}</b><span class="pill {{ s|lower|replace(' ', '-') }}">{{ s }}</span></div>
+  {% endfor %}
+</div>
+<div class="panel"><table>
+  <tr><th>Category</th>{% for s in statuses %}<th>{{ s }}</th>{% endfor %}<th>Total</th></tr>
+  {% for category, counts in table.items() %}
+  <tr><td>{{ category }}</td>{% for s in statuses %}<td>{{ counts[s] }}</td>{% endfor %}<td>{{ counts.values()|sum }}</td></tr>
+  {% endfor %}
+  <tr><th>All</th>{% for s in statuses %}<th>{{ by_status[s] }}</th>{% endfor %}<th>{{ total }}</th></tr>
+</table></div>
+{% endblock %}

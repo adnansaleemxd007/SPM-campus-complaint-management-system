@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My complaints</h1>
+{% if complaints %}
+<div class="panel"><table>
+  <tr><th>#</th><th>Title</th><th>Category</th><th>Location</th><th>Status</th><th>Submitted</th></tr>
+  {% for c in complaints %}
+  <tr>
+    <td>{{ c['id'] }}</td>
+    <td><a href="{{ url_for('complaints.view_complaint', complaint_id=c['id']) }}">{{ c['title'] }}</a></td>
+    <td>{{ c['category'] }}</td><td>{{ c['location'] }}</td>
+    <td><span class="pill {{ c['status']|lower|replace(' ', '-') }}">{{ c['status'] }}</span></td><td>{{ c['created_at'] }}</td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% else %}
+<p>You have not submitted any complaints yet.</p>
+{% endif %}
+{% endblock %}

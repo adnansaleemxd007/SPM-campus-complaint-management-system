@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="card login">
+  <h1>Campus Complaints</h1>
+  <p class="hint">Log in to report or manage maintenance issues.</p>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Username <input name="username" value="{{ username }}" required autofocus></label>
+  <label>Password <input type="password" name="password" required></label>
+  <button>Log in</button>
+</form>
+{% endblock %}

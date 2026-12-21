@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Campus Complaints{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% if g.user %}
+  <header>
+    <strong>Campus Complaint &amp; Maintenance</strong>
+    <nav>
+      {% if g.user['role'] == 'student' %}
+        <a href="{{ url_for('complaints.my_complaints') }}" {% if request.endpoint == 'complaints.my_complaints' %}class="active"{% endif %}>My complaints</a>
+        <a href="{{ url_for('complaints.new_complaint') }}" {% if request.endpoint == 'complaints.new_complaint' %}class="active"{% endif %}>New complaint</a>
+      {% else %}
+        <a href="{{ url_for('admin.all_complaints') }}" {% if request.endpoint == 'admin.all_complaints' %}class="active"{% endif %}>All complaints</a>
+        <a href="{{ url_for('admin.summary') }}" {% if request.endpoint == 'admin.summary' %}class="active"{% endif %}>Summary</a>
+      {% endif %}
+      <span class="who">{{ g.user['full_name'] }} ({{ g.user['role'] }})</span>
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button>Log out</button>
+      </form>
+    </nav>
+  </header>
+  {% endif %}
+  <main>
+    {% for kind, message in get_flashed_messages(with_categories=true) %}
+      <p class="msg {{ kind }}">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

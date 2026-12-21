@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Complaint #{{ complaint['id'] }}: {{ complaint['title'] }}</h1>
+<div class="card">
+  <p><span class="pill {{ complaint['status']|lower|replace(' ', '-') }}">{{ complaint['status'] }}</span></p>
+  <p><b>Category:</b> {{ complaint['category'] }} &nbsp; <b>Location:</b> {{ complaint['location'] }}</p>
+  <p><b>Submitted by:</b> {{ complaint['full_name'] }} on {{ complaint['created_at'] }}</p>
+  <p class="text">{{ complaint['description'] }}</p>
+</div>
+
+<h2>Status history</h2>
+{% if history %}
+<ul class="history">
+  {% for h in history %}
+  <li>{{ h['changed_at'] }}: {{ h['old_status'] }} &rarr; {{ h['new_status'] }}
+    {% if h['remark'] %}<br><span class="text">{{ h['remark'] }}</span>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No status changes yet.</p>
+{% endif %}
+
+{% if g.user['role'] == 'admin' %}
+  <h2>Update status</h2>
+  {% if next_statuses %}
+  <form method="post" class="card" action="{{ url_for('admin.update_status', complaint_id=complaint['id']) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>New status
+      <select name="new_status">
+        {% for s in next_statuses %}<option>{{ s }}</option>{% endfor %}
+      </select>
+    </label>
+    <p class="hint">Status moves one step at a time, so only the next step is listed.</p>
+    <label>Remark (optional) <textarea name="remark" rows="3" maxlength="500"></textarea></label>
+    <button>Update</button>
+  </form>
+  {% else %}
+  <p>This complaint is resolved and cannot be changed.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

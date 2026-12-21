@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>New complaint</h1>
+{% for error in errors %}<p class="msg error">{{ error }}</p>{% endfor %}
+<form method="post" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Category
+    <select name="category" required>
+      <option value="">-- choose --</option>
+      {% for c in categories %}
+      <option {% if values.get('category') == c %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Location <input name="location" maxlength="100" required value="{{ values.get('location', '') }}"></label>
+  <label>Title <input name="title" maxlength="100" required value="{{ values.get('title', '') }}"></label>
+  <label>Description <textarea name="description" rows="5" maxlength="1000" required>{{ values.get('description', '') }}</textarea></label>
+  <button>Submit complaint</button>
+</form>
+{% endblock %}
